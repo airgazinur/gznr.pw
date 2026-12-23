@@ -1,0 +1,38 @@
+/* Плакаты: стена без зазоров, подпись продолжает цвет плаката */
+.wall{background:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);min-height:100vh}
+.post{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);overflow:hidden}
+.post:hover{text-decoration:none}
+.post .art{display:block;aspect-ratio:1;overflow:hidden}
+.post .mov{height:100%}
+.post .mov img,.post .mov video{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.post:hover .mov img,.post:hover .mov video{transform:scale(1.05)}
+.pt{display:grid;gap:2px;padding:14px 20px 20px;flex:1;align-content:start}
+.pt b{font-weight:500}
+.pt span{opacity:.72;text-wrap:balance}
+.post:focus-visible{outline-offset:-6px;outline-color:var(--fg)}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:24px 20px 20px}
+.intro{grid-column:span 2;padding:32px}
+.intro h1,.intro p{font-size:32px;line-height:38px;letter-spacing:-.025em;font-weight:400}
+.intro p{color:var(--grey);max-width:15em;text-wrap:pretty}
+.intro nav{display:grid;gap:6px;justify-items:start}
+.intro nav span{color:var(--grey)}
+.outro div{display:grid;gap:6px;justify-items:start}
+.outro button{color:var(--grey)}
+.outro button:hover{color:var(--ink)}
+
+/* Кейс: полоса цвета плаката во всю ширину */
+.band{margin:0 0 40px}
+.band>div{width:min(620px,100%);margin-inline:auto}
+.v2 footer .post{grid-column:1/-1;width:min(300px,100%)}
+
+@media (max-width:1100px){.tiles{grid-template-columns:repeat(3,1fr)}.outro{grid-column:span 2}}
+@media (max-width:760px){
+.tiles{grid-template-columns:1fr 1fr}
+.outro{grid-column:auto}
+.intro{padding:20px 16px 28px;min-height:0}
+.intro h1,.intro p{font-size:26px;line-height:32px}
+.pt{padding:10px 12px 16px;font-size:14px;line-height:18px}
+.tile{padding-inline:12px}
+.band{margin-bottom:28px}
+}

@@ -4,7 +4,7 @@ const short = (o) => ({ ...o, short: true });
 
 export default [
   short({
-    slug: 'omron', title: 'Omron HeartGuide', sub: 'Приложение для часов, которые измеряют давление', tint: '#e3eefb',
+    slug: 'omron', gist: 'Давление измеряют часы. Приложение должно объяснить, что с этим числом делать.', title: 'Omron HeartGuide', sub: 'Приложение для часов, которые измеряют давление', tint: '#e3eefb',
     role: 'UX/UI дизайнер', period: '2019 — 2020', platforms: 'Мобильное приложение', link: ['omronhealthcare.com', 'https://omronhealthcare.com'], team: 'SensoAI',
     desc: 'Приложение Omron HeartGuide: давление, сон, активность и умный помощник.',
     body: [
@@ -18,7 +18,7 @@ export default [
     ],
   }),
   short({
-    slug: 'ya-shkolnik', title: 'Я — школьник', sub: 'Электронный дневник Татарстана', tint: '#ece9ff', img: 'school',
+    slug: 'ya-shkolnik', gist: 'Бумажный дневник показывает прошлое. Этот отвечает, чего не хватает до четвёрки.', title: 'Я — школьник', sub: 'Электронный дневник Татарстана', tint: '#ece9ff', img: 'school',
     role: 'Продуктовый дизайнер', period: '2020 — 2021', platforms: 'Мобильное приложение, админка', link: ['ya-shkolnik.tatar.ru', 'https://ya-shkolnik.tatar.ru'], team: 'ЦЦТ РТ',
     desc: 'Приложение «Я — школьник»: расписание, оценки, прогноз и достижения.',
     body: [
@@ -28,11 +28,11 @@ export default [
       dec('Прогноз вместо средней оценки', 'Рядом со средним баллом написано, чего не хватает: «ещё одна пятёрка или две четвёрки». Можно добавить будущие оценки и посмотреть, как изменится итог.'),
       dec('День как лента', 'Уроки, перемены и свои дела идут одним списком. Кружок добавляется туда же, потому что для ученика это один день.'),
       dec('Достижения и рейтинг', 'Повод зайти не только за оценками. И чем похвастаться тем, у кого не одни пятёрки.'),
-      sec('Что делал', ul('Брал интервью и тестировал сценарии на школьниках.', 'Проектировал истории, сервисы, достижения, рейтинг и заметки.', 'Собрал админку для тех, кто наполняет приложение.')),
+      sec('Что делал', ul('Брал интервью, собирал персоны и JTBD, тестировал сценарии на школьниках.', 'Проектировал истории, сервисы, достижения, рейтинг и заметки.', 'Собрал админку для тех, кто наполняет приложение.')),
     ],
   }),
   short({
-    slug: 'locolo', title: 'Локоло', sub: 'Приложение для соседей и дома', tint: '#e6e8fc',
+    slug: 'locolo', gist: 'Показания передают раз в месяц. Надо было, чтобы приложение пригодилось и в остальные дни.', title: 'Локоло', sub: 'Приложение для соседей и дома', tint: '#e6e8fc',
     role: 'Продуктовый дизайнер', period: '2021 — 2022', platforms: 'Мобильное приложение, админка', link: ['locolo.tatarstan.ru', 'https://locolo.tatarstan.ru'], team: 'ЦЦТ РТ',
     desc: 'Локоло: показания счётчиков, заявки, голосования и общение с соседями.',
     body: [
@@ -46,7 +46,7 @@ export default [
     ],
   }),
   short({
-    slug: 'uv-melitta', title: 'UV-Melitta', sub: 'Управление установками для обеззараживания', tint: '#e9e9ea', img: 'uv',
+    slug: 'uv-melitta', gist: 'Пока лампа работает, в комнату нельзя. Поэтому главный экран читается от двери, а не с вытянутой руки.', title: 'UV-Melitta', sub: 'Управление установками для обеззараживания', tint: '#e9e9ea', img: 'uv',
     role: 'Лид-дизайнер', period: '2020 — 2021', platforms: 'Мобильное приложение, админка', link: ['melitta-uv.ru', 'https://melitta-uv.ru'], team: 'Technaxis',
     desc: 'UV-Melitta: приложение, которое управляет ультрафиолетовыми установками в больницах.',
     body: [
@@ -60,7 +60,7 @@ export default [
     ],
   }),
   short({
-    slug: 'difc', title: 'DIFC', sub: 'Сайт и портал финансового центра Дубая', tint: '#e8ebfa',
+    slug: 'difc', gist: 'Сайт, портал и личный кабинет разные, а путь у человека один: от «подумываю» до «подал документы».', title: 'DIFC', sub: 'Сайт и портал финансового центра Дубая', tint: '#e8ebfa',
     role: 'Лид-дизайнер', period: '2020', platforms: 'Веб', link: ['difc.ae', 'https://www.difc.ae'], team: 'Technaxis',
     desc: 'DIFC: сайт, портал и личный кабинет Международного финансового центра Дубая.',
     body: [
@@ -74,7 +74,7 @@ export default [
     ],
   }),
   short({
-    slug: 'kazanexpress', title: 'KazanExpress', sub: 'Маркетплейс, сейчас Магнит Маркет', tint: '#ffe9e6',
+    slug: 'kazanexpress', gist: 'Маркетплейс с нуля в 2017 году, когда готовых правил ещё не было. Сразу для покупателя и для продавца.', title: 'KazanExpress', sub: 'Маркетплейс, сейчас Магнит Маркет', tint: '#ffe9e6',
     role: 'UX/UI дизайнер', period: '2017 — 2019', platforms: 'Веб, мобильное приложение, кабинет продавца', link: ['mm.ru', 'https://mm.ru'], team: 'Rockylabs',
     desc: 'KazanExpress: маркетплейс с нуля, от идеи до приложения и кабинета продавца.',
     body: [
@@ -89,7 +89,7 @@ export default [
     ],
   }),
   short({
-    slug: 'akbars-med', title: 'Акбарс-Мед', sub: 'Полис и запись к врачу', tint: '#e2f4f3', img: 'akbars',
+    slug: 'akbars-med', gist: 'О страховке вспоминают в плохой день. Поэтому сначала врач, потом всё остальное.', title: 'Акбарс-Мед', sub: 'Полис и запись к врачу', tint: '#e2f4f3', img: 'akbars',
     role: 'UX/UI дизайнер', period: '2019 — 2020', platforms: 'Веб, мобильное приложение', link: ['akbarsmed.ru', 'https://akbarsmed.ru'], team: 'Technaxis',
     desc: 'Акбарс-Мед: сайт и приложение страховой компании.',
     body: [
@@ -104,7 +104,7 @@ export default [
     ],
   }),
   short({
-    slug: 'mineserv', title: 'Mineserv', sub: 'Рейтинг серверов Minecraft', tint: '#e8f7e4',
+    slug: 'mineserv', gist: 'Каждый сервер пишет, что он лучший. Каталог помогает отсеять лишнее по версии, режиму и живости.', title: 'Mineserv', sub: 'Рейтинг серверов Minecraft', tint: '#e8f7e4',
     role: 'UX/UI дизайнер', period: '2020 — 2021', platforms: 'Веб, админка', link: ['mineserv.top', 'https://mineserv.top'], team: 'Rockylabs',
     desc: 'Mineserv: каталог серверов Minecraft с фильтрами и рейтингом.',
     body: [
@@ -118,7 +118,7 @@ export default [
     ],
   }),
   short({
-    slug: 'finalprice', title: 'FinalPrice', sub: 'Отели, перелёты и машины по подписке', tint: '#f2eafb',
+    slug: 'finalprice', gist: 'Поездка собирается из отеля, перелёта и машины. Здесь всё это в одном приложении и по цене подписки.', title: 'FinalPrice', sub: 'Отели, перелёты и машины по подписке', tint: '#f2eafb',
     role: 'UX/UI дизайнер', period: '2017 — 2019', platforms: 'Мобильное приложение, веб', link: ['finalprice.com', 'https://finalprice.com'], team: 'Rockylabs',
     desc: 'FinalPrice: подписка на закрытые цены для путешествий, приложение и веб.',
     body: [

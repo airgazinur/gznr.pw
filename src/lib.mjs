@@ -42,14 +42,14 @@ export const wide = (name, cap, { alt, cls = '', style = '' } = {}) =>
 
 export const table = (head, rows, cap = '') =>
   `<figure class="fig tbl${head.length < 4 ? ' stack' : ''}"><div class="scroll" tabindex="0" role="group" aria-label="${esc(cap || 'Таблица')}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows
-    .map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(head[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`)
+    .map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(head[i])}"><span>${c}</span></td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`)
     .join('')}</tbody></table></div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 
 export const svgFig = (svg, cap, alt) =>
   `<figure class="fig draw"><div class="scroll" tabindex="0" role="group" aria-label="${esc(alt || cap)}">${svg}</div><figcaption>${cap}</figcaption></figure>`;
 
 // ---- Схемы
-const T = (x, y, s, { fill = '#000', size = 13, anchor = 'start', weight = 400 } = {}) =>
+export const T = (x, y, s, { fill = '#000', size = 13, anchor = 'start', weight = 400 } = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`;
 
 export function node(x, y, w, h, title, sub = [], { tone = 'plain' } = {}) {
@@ -61,7 +61,7 @@ export function node(x, y, w, h, title, sub = [], { tone = 'plain' } = {}) {
     T(x + 14, y0, title, { fill: st[2] }) +
     subs.map((s, i) => T(x + 14, y0 + 18 + i * 17, s, { size: 12, fill: tone === 'main' ? '#ffffffb8' : '#0000008a' })).join('');
 }
-export const line = (d) => `<path d="${d}" fill="none" stroke="#9a9a9a" marker-end="url(#ar)"/>`;
+export const line = (d) => `<path class="ln" pathLength="1" d="${d}" fill="none" stroke="#9a9a9a" marker-end="url(#ar)"/>`;
 export const note = (x, y, s, o) => T(x, y, s, { size: 12, fill: '#0000008a', ...o });
 let uid = 0;
 export const svg = (w, h, inner) => {
@@ -80,3 +80,55 @@ export const sketches = (items, cap) =>
 
 export const pair = (items, cap, cls = '') =>
   `<figure class="fig pair ${cls}"><div class="two">${items.map(([n, alt]) => img(n, alt)).join('')}</div><figcaption>${cap}</figcaption></figure>`;
+
+// ---- Движение
+// Ролик обложки: картинка стоит сразу, видео подгружается, когда блок на экране (см. app.js).
+export const mov = (name, { w, h, cls = '', eager = false, alt = '' } = {}) =>
+  `<span class="mov ${cls}" style="aspect-ratio:${w}/${h}"><img src="@@img/mov/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}><video data-src="@@img/mov/${name}.mp4" width="${w}" height="${h}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>`;
+
+export const clip = (name, w, h, cap) =>
+  `<figure class="fig wide clip">${mov(name, { w, h, alt: cap })}<figcaption>${cap}</figcaption></figure>`;
+
+// Живой сценарий: телефон сам проходит шаги, рядом написано, что происходит. steps: [файл, заголовок, пояснение]
+export const demo = (dir, steps, cap = 'Нажмите на шаг, чтобы остановиться на нём') => {
+  const [w, h] = steps.map(([f]) => size(`${dir}/${f}`)).sort((a, b) => a[1] / a[0] - b[1] / b[0])[0];
+  return `<figure class="fig demo" data-demo><div class="dphone" style="aspect-ratio:${w}/${h}">${steps
+    .map(([f, t], i) => `<img src="@@img/${dir}/${f}.webp" width="${w}" height="${h}" alt="${esc(t)}"${i ? ' loading="lazy"' : ' class="on"'} decoding="async">`)
+    .join('')}</div><div class="dtext"><ol>${steps
+    .map(([, t, d], i) => `<li${i ? '' : ' class="on"'}><button type="button"><b>${t}</b><span>${d}</span><i aria-hidden="true"></i></button></li>`)
+    .join('')}</ol><figcaption>${cap}</figcaption></div></figure>`;
+};
+
+// Было и стало под одной шторкой
+export const compare = (a, b, la, lb, cap) => {
+  const [w, h] = size(a);
+  return `<figure class="fig cmp" data-cmp><div class="cbox" style="aspect-ratio:${w}/${h};--x:50%">${img(a, la)}${img(b, lb, { cls: 'top' })}<span class="ln" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="${esc(la)} и ${esc(lb)}"></div><figcaption>${cap}</figcaption></figure>`;
+};
+
+export const nums = (label, items, cap) =>
+  `<section class="row nums"><h3 class="label">${label}</h3><div class="body"><div class="ns">${items.map(([n, t]) => `<p><b data-n>${n}</b><span>${t}</span></p>`).join('')}</div>${cap ? `<p class="g sm">${cap}</p>` : ''}</div></section>`;
+
+// Задача человека одной фразой (JTBD)
+export const job = (when, want, so) =>
+  `<section class="row job"><h3 class="label">JTBD</h3><div class="body"><p><span>Когда</span> ${when}, <span>хочу</span> ${want}, <span>чтобы</span> ${so}.</p></div></section>`;
+
+export const persona = (name, who, cols) =>
+  `<section class="row persona"><h3 class="label">Персона</h3><div class="body"><h4>${name}</h4><p>${who}</p><div class="pc">${cols.map(([t, l]) => `<div><p class="g">${t}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`;
+
+export const wideTable = (head, rows, cap) => table(head, rows, cap).replace('fig tbl', 'fig tbl big');
+
+// Маленькая студия внутри статьи: шесть экранов на общих переменных
+export const lab = (cap) => {
+  const btn = (t, ghost) => `<i class="lb${ghost ? ' gh' : ''}">${t}</i>`;
+  const ln = (w, c = '') => `<i class="ll ${c}" style="width:${w}%"></i>`;
+  const pic = (c, h = 46) => `<i class="lp" style="height:${h}px;--c:${c}"></i>`;
+  const scr = [
+    `${ln(46, 'k')}<div class="l2">${pic(1, 74)}${pic(2, 74)}</div>${ln(70)}${ln(40, 's')}${btn('Смотреть')}`,
+    `<div class="lr"><i class="la"></i><div>${ln(70, 'k')}${ln(44, 's')}</div></div>${ln(94)}${ln(78)}<div class="l2">${btn('Написать')}${btn('Сравнить', 1)}</div>${pic(3, 52)}`,
+    `${ln(38, 'k')}${[1, 2, 3].map((c) => `<div class="lr"><i class="lq" style="--c:${c}"></i><div>${ln(80)}${ln(50, 's')}</div>${btn('+1', 1)}</div>`).join('')}`,
+    `${ln(60, 'k')}${ln(86, 's')}<i class="lf"></i><i class="lf"></i>${btn('Продолжить')}`,
+    `${pic(2, 56)}<div class="lm">${ln(64, 'k')}${ln(90, 's')}<div class="l2">${btn('Отмена', 1)}${btn('Удалить')}</div></div>`,
+    `${ln(30, 'k')}<i class="lc">Видели финал?</i><i class="lc me">Два раза</i><i class="lc">И как?</i><div class="lr"><i class="lf"></i>${btn('↑')}</div>`,
+  ];
+  return `<figure class="fig lab" data-lab><div class="lt"><label>Скругление<input type="range" min="0" max="20" value="4" data-k="r"></label><div class="lsw" role="group" aria-label="Цвет кнопки">${['#0728ff', '#ff2f7c', '#00b368', '#111111'].map((c, i) => `<button type="button" data-c="${c}" style="--s:${c}" aria-label="Цвет ${i + 1}" aria-pressed="${!i}"></button>`).join('')}</div><label>Воздух<input type="range" min="6" max="14" value="8" data-k="g"></label><button type="button" class="ltm" data-dark aria-pressed="false">Тёмная тема</button></div><div class="ls" aria-hidden="true">${scr.map((s) => `<div class="lx">${s}</div>`).join('')}</div><figcaption>${cap}</figcaption></figure>`;
+};
