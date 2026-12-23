@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import { site, projects, approach, shots, inks } from './src/site.mjs';
 import { img, mov, table, size } from './src/lib.mjs';
 
+const fields = JSON.parse(fs.readFileSync('src/covers.json', 'utf8'));
+
 const OUT = 'docs';
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -76,8 +78,14 @@ const contacts = `<section class="row"><h2 class="label">Контакты</h2><d
 const DIM = { sq: [720, 720], wide: [1200, 768], hero: [1600, 900], post: [840, 840] };
 const cover = (p, dim, o = {}) => mov(`${p.key}-${dim}`, { w: DIM[dim][0], h: DIM[dim][1], ...o });
 
+// Обложка: неподвижный фон и одна деталь продукта поверх. Слой с деталью шире на 8% с каждой стороны, чтобы при наведении не открылся край.
+const still = (p, dim, eager) => {
+  const [W, H] = DIM[dim], f = `@@img/cover/${p.key}-${dim}`, w = Math.round(W * 1.16), h = Math.round(H * 1.16);
+  return `<span class="still" style="${dim === 'hero' ? `aspect-ratio:${W}/${H};` : ''}background:${fields[p.key]}"><img src="${f}.webp"${dim === 'hero' ? ` srcset="${f}-s.webp 1160w, ${f}.webp 2784w" sizes="(max-width:760px) 116vw, 1378px"` : ''} width="${w}" height="${h}" alt=""${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></span>`;
+};
+
 // ---- Основная: главная
-const card = (p, i) => `<a class="card ${p.shape}" href="##${p.slug}/"><span class="cover" style="view-transition-name:c-${p.slug}">${cover(p, p.shape === 'sq' || p.shape === 'cap one' ? 'sq' : 'wide', { eager: i < 2 })}</span><span class="cap"><span>${p.title}</span><span class="g">${p.sub}</span></span></a>`;
+const card = (p, i) => `<a class="card ${p.shape}" href="##${p.slug}/"><span class="cover" style="view-transition-name:c-${p.slug}">${still(p, p.shape === 'sq' || p.shape === 'cap one' ? 'sq' : 'wide', i < 2)}</span><span class="cap"><span>${p.title}</span><span class="g">${p.sub}</span></span></a>`;
 const title = `${site.name}, продуктовый и UX/UI дизайнер`;
 
 page({
@@ -132,7 +140,7 @@ for (const [name, theme] of Object.entries(themes)) {
   const head = (c, sub) => `<header class="col head"><a class="back" href="##"><i class="al" aria-hidden="true">↑</i> ${site.name}</a><h1>${c}</h1><p class="g">${sub}</p></header>`;
   const hero = (c) => name === 'v2'
     ? `<div class="band" style="background:${inks[c.key][0]}"><div style="view-transition-name:c-${c.slug}">${cover(c, 'post', { eager: true })}</div></div>`
-    : `<div class="hero" style="view-transition-name:c-${c.slug}">${cover(c, 'hero', { eager: true })}</div>`;
+    : `<div class="hero" style="view-transition-name:c-${c.slug}">${still(c, 'hero', true)}</div>`;
   projects.forEach((c, i) => {
     const next = projects[(i + 1) % projects.length];
     const meta = c.meta || [['Роль', c.role], ['Период', c.period], c.team && ['Команда', c.team], ['Платформы', c.platforms], c.link && ['Сайт', ext(c.link[1], c.link[0])]].filter(Boolean);

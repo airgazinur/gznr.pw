@@ -1,0 +1,19 @@
+{
+ "fiz": "linear-gradient(180deg,#FFDC55 0%,#FFB000 100%)",
+ "ongaku": "linear-gradient(150deg,#FF86A6 0%,#B93CFF 45%,#4A1FE0 100%)",
+ "studio": "linear-gradient(160deg,#0B1DEB 0%,#2F5BFF 55%,#86B0FF 100%)",
+ "apicbase-mobile": "linear-gradient(165deg,#0A6E47 0%,#14AD69 50%,#8BEBA3 100%)",
+ "superlook": "linear-gradient(165deg,#FF9CC1 0%,#FF4586 55%,#E3125C 100%)",
+ "apicbase": "linear-gradient(170deg,#FFF0BD 0%,#FFCF45 100%)",
+ "bookmaker": "linear-gradient(165deg,#1237E8 0%,#3E7BFF 55%,#8FD0FF 100%)",
+ "sabu": "linear-gradient(165deg,#5C7CFF 0%,#8A5BFF 50%,#FF7AC6 100%)",
+ "omron": "linear-gradient(180deg,#D3E7FF 0%,#7FB6FF 100%)",
+ "ya-shkolnik": "linear-gradient(160deg,#4B22E8 0%,#7B4DFF 55%,#C3A6FF 100%)",
+ "locolo": "linear-gradient(165deg,#9FF0DC 0%,#9DB6FF 55%,#CFA6FF 100%)",
+ "uv-melitta": "linear-gradient(165deg,#0A3B8F 0%,#1486FF 55%,#8FE0FF 100%)",
+ "difc": "linear-gradient(130deg,#6F7BFF 0%,#A99CFA 45%,#E2D2FF 75%,#B4E4FF 100%)",
+ "kazanexpress": "linear-gradient(150deg,#FF8A8A 0%,#FF3B4C 55%,#DE1030 100%)",
+ "akbars-med": "linear-gradient(165deg,#0AA08F 0%,#22CDB3 55%,#A8F4E1 100%)",
+ "mineserv": "linear-gradient(165deg,#3FBF4A 0%,#7FE05A 55%,#D8FFA6 100%)",
+ "finalprice": "linear-gradient(165deg,#3B12A8 0%,#7A3BFF 55%,#FF9AC0 100%)"
+}
