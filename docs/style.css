@@ -120,6 +120,7 @@ tbody td{color:var(--grey)}
 .pair .two{padding:16px;gap:12px}
 .fig.wide .scroll img{min-width:720px}
 .fig.wide.mid .scroll img{min-width:560px}
+.fig.wide.mid.fit .scroll img{min-width:0;aspect-ratio:1;object-fit:cover}
 .draw svg{max-width:none}
 .tbl:not(.stack) table{min-width:620px}
 .stack table,.stack tbody,.stack tr,.stack th,.stack td{display:block}
