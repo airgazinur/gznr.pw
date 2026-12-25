@@ -12,8 +12,8 @@ const m = Object.fromEntries(more.map((c) => [c.slug, c]));
 
 // Порядок и форма карточек на главной: sq — квадрат, cap — обложка с подписью справа, wide — во всю колонку.
 export const projects = [
-  [fiz, 'sq'], [ongaku, 'sq'], [article, 'wide'],
-  [apicbaseMobile, 'sq'], [superlook, 'sq'], [apicbase, 'cap'],
+  [fiz, 'sq'], [ongaku, 'sq'], [apicbase, 'wide'],
+  [apicbaseMobile, 'sq'], [superlook, 'sq'], [article, 'cap'],
   [bet, 'sq'], [sabu, 'sq'], [m.omron, 'cap'], [m['ya-shkolnik'], 'wide'],
   [m.locolo, 'sq'], [m['uv-melitta'], 'sq'], [m.difc, 'cap'], [m.kazanexpress, 'wide'],
   [m['akbars-med'], 'sq'], [m.mineserv, 'sq'], [m.finalprice, 'cap'],

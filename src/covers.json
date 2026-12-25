@@ -1,10 +1,10 @@
 {
  "fiz": "linear-gradient(180deg,#FFDC55 0%,#FFB000 100%)",
  "ongaku": "linear-gradient(150deg,#FF86A6 0%,#B93CFF 45%,#4A1FE0 100%)",
- "studio": "linear-gradient(160deg,#0B1DEB 0%,#2F5BFF 55%,#86B0FF 100%)",
+ "studio": "linear-gradient(165deg,#FFE680 0%,#FFB81F 55%,#FF8A1F 100%)",
  "apicbase-mobile": "linear-gradient(165deg,#0A6E47 0%,#14AD69 50%,#8BEBA3 100%)",
  "superlook": "linear-gradient(165deg,#FF9CC1 0%,#FF4586 55%,#E3125C 100%)",
- "apicbase": "linear-gradient(170deg,#FFF0BD 0%,#FFCF45 100%)",
+ "apicbase": "linear-gradient(160deg,#0B1DEB 0%,#2F5BFF 55%,#86B0FF 100%)",
  "bookmaker": "linear-gradient(165deg,#1237E8 0%,#3E7BFF 55%,#8FD0FF 100%)",
  "sabu": "linear-gradient(165deg,#5C7CFF 0%,#8A5BFF 50%,#FF7AC6 100%)",
  "omron": "linear-gradient(180deg,#D3E7FF 0%,#7FB6FF 100%)",

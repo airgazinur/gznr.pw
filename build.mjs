@@ -79,9 +79,14 @@ const DIM = { sq: [720, 720], wide: [1200, 768], hero: [1600, 900], post: [840, 
 const cover = (p, dim, o = {}) => mov(`${p.key}-${dim}`, { w: DIM[dim][0], h: DIM[dim][1], ...o });
 
 // Обложка: неподвижный фон и одна деталь продукта поверх. Слой с деталью шире на 8% с каждой стороны, чтобы при наведении не открылся край.
+// Ролик поверх экрана: стоит, пока карточку не тронули (см. app.js). Доли: место экрана в обложке из tools/covers.
+const clips = { 'ongaku-sq': [110 / 720, 78 / 720, 500 / 720] };
+const pc = (n) => `${+(n * 100).toFixed(3)}%`;
 const still = (p, dim, eager) => {
+  const c = clips[`${p.key}-${dim}`];
+  const act = c ? `<span class="act" data-act><video data-src="@@img/cover/${p.key}-${dim}.mp4" style="left:${pc(c[0])};top:${pc(c[1])};width:${pc(c[2])}" width="720" height="926" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>` : '';
   const [W, H] = DIM[dim], f = `@@img/cover/${p.key}-${dim}`, w = Math.round(W * 1.16), h = Math.round(H * 1.16);
-  return `<span class="still" style="${dim === 'hero' ? `aspect-ratio:${W}/${H};` : ''}background:${fields[p.key]}"><img src="${f}.webp"${dim === 'hero' ? ` srcset="${f}-s.webp 1160w, ${f}.webp 2784w" sizes="(max-width:760px) 116vw, 1378px"` : ''} width="${w}" height="${h}" alt=""${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></span>`;
+  return `<span class="still" style="${dim === 'hero' ? `aspect-ratio:${W}/${H};` : ''}background:${fields[p.key]}"><img src="${f}.webp"${dim === 'hero' ? ` srcset="${f}-s.webp 1160w, ${f}.webp 2784w" sizes="(max-width:760px) 116vw, 1378px"` : ''} width="${w}" height="${h}" alt=""${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>${act}</span>`;
 };
 
 // ---- Основная: главная

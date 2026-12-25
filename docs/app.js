@@ -38,6 +38,32 @@ seen($$('.mov'), (box, on) => {
   if (on) { live.add(box); play(box); } else { live.delete(box); box.querySelector('video').pause(); }
 }, { threshold: 0.15 });
 
+// Ролик на обложке: с мышью играет, пока на карточку навели, на телефоне один раз, когда обложка целиком на экране
+const hover = matchMedia('(hover:hover)');
+$$('[data-act]').forEach((box) => {
+  const v = box.querySelector('video'), card = box.closest('a');
+  let timer = 0;
+  const load = () => { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } };
+  const start = () => {
+    if (calm) return;
+    clearTimeout(timer);
+    load();
+    v.currentTime = 0;
+    v.play().catch(() => {});
+  };
+  const stop = () => {
+    box.classList.remove('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => v.pause(), 300);
+  };
+  v.addEventListener('playing', () => box.classList.add('on'));
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') start(); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') stop(); });
+  seen([box], (el, on) => {
+    if (hover.matches) { if (on && !calm) load(); } else if (on) start(); else stop();
+  }, { threshold: 0.9 });
+});
+
 // Появление блоков
 seen($$('.fig, .nums, .brief, .job'), (el, on, io) => { if (on) { el.classList.add('in'); io.unobserve(el); } }, { rootMargin: '0px 0px -12% 0px' });
 

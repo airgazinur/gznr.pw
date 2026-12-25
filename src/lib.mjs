@@ -89,6 +89,10 @@ export const mov = (name, { w, h, cls = '', eager = false, alt = '' } = {}) =>
 export const clip = (name, w, h, cap) =>
   `<figure class="fig wide clip">${mov(name, { w, h, alt: cap })}<figcaption>${cap}</figcaption></figure>`;
 
+// Запись с телефона: один экран на цветном поле
+export const solo = (name, w, h, cap) =>
+  `<figure class="fig solo"><div class="stage">${mov(name, { w, h, alt: cap })}</div><figcaption>${cap}</figcaption></figure>`;
+
 // Живой сценарий: телефон сам проходит шаги, рядом написано, что происходит. steps: [файл, заголовок, пояснение]
 export const demo = (dir, steps, cap = 'Нажмите на шаг, чтобы остановиться на нём') => {
   const [w, h] = steps.map(([f]) => size(`${dir}/${f}`)).sort((a, b) => a[1] / a[0] - b[1] / b[0])[0];

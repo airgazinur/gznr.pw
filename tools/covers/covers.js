@@ -8,11 +8,11 @@ const phones=(bg,one,three,sh,o={})=>({bg,el:(W,H)=>{const wide=W/H>1.2;const a=
  const hero=W/H>1.7,w=hero?404:346,g=hero?44:32,x0=(720-(3*w+2*g))/2;return B_(three.map((t,i)=>S_(t[0],x0+i*(w+g),t[1],w,a(t))).join(''))}});
 const D={
 fiz:phones('linear-gradient(180deg,#FFDC55 0%,#FFB000 100%)',['fz1',78],[['fz2',128],['fz1',62],['fz3',128]],'#A35B0055'),
-ongaku:phones('linear-gradient(150deg,#FF86A6 0%,#B93CFF 45%,#4A1FE0 100%)',['on1s',78],[['on2',128],['on1s',62],['on3',128]],'#22006666'),
-studio:{bg:'linear-gradient(160deg,#0B1DEB 0%,#2F5BFF 55%,#86B0FF 100%)',el:(W,H)=>B_(S_('st0',W/H>1.7?-250:-200,78,1220,{r:26,sh:'#00106066'}))},
+ongaku:phones('linear-gradient(150deg,#FF86A6 0%,#B93CFF 45%,#4A1FE0 100%)',['on5',78,{},500],[['on2',128],['on1s',62],['on3',128]],'#22006666'),
+studio:{bg:'linear-gradient(165deg,#FFE680 0%,#FFB81F 55%,#FF8A1F 100%)',el:(W,H)=>B_(S_('st0',W/H>1.7?-250:-200,78,1220,{r:26,sh:'#8a3c0055'}))},
 'apicbase-mobile':phones('linear-gradient(165deg,#0A6E47 0%,#14AD69 50%,#8BEBA3 100%)',['am1s',78],[['am2',128],['am1s',62],['am3',128]],'#03321e66'),
 superlook:phones('linear-gradient(165deg,#FF9CC1 0%,#FF4586 55%,#E3125C 100%)',['sl1',78],[['sl2',128],['sl1',62],['sl3',128,{cut:.012}]],'#6b002e66'),
-apicbase:{bg:'linear-gradient(170deg,#FFF0BD 0%,#FFCF45 100%)',el:(W,H)=>B_(S_('ap1',-140,74,1000,{r:34,sh:'#8a5e0040'}))},
+apicbase:{bg:'linear-gradient(160deg,#0B1DEB 0%,#2F5BFF 55%,#86B0FF 100%)',el:(W,H)=>B_(S_('ap1',-140,74,1000,{r:34,sh:'#00106055'}))},
 bookmaker:phones('linear-gradient(165deg,#1237E8 0%,#3E7BFF 55%,#8FD0FF 100%)',['bk2',78],[['bk1',128],['bk2',62],['bk3',128]],'#001a7055'),
 sabu:phones('linear-gradient(165deg,#5C7CFF 0%,#8A5BFF 50%,#FF7AC6 100%)',['sb1s',78],[['sb2',128],['sb1s',62],['sb3',128]],'#1a006666'),
 omron:phones('linear-gradient(180deg,#D3E7FF 0%,#7FB6FF 100%)',['om2',78],[['om1',128],['om2',62],['om3',128]],'#0f3f8a40'),
